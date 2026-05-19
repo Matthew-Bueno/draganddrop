@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple drag and drop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h2>Drag and Drop</h2>
+
+    <div id="box" draggable="true">Drag Me</div>
+    <!-- Target area where the box can be dropped -->
+     <div id="dropZone">Drop here</div>
+
+     <script>
+        // Finds the draggable box and stores it in a variable
+        const box = document.getElementById("box");
+        
+        // Finds the drop and stores it in a variable
+        const dropZone = document.getElementById("dropZone");
+
+        box.addEventListener("dragstart", function(event){
+            // Runs when dragging begins
+            event.dataTransfer.setData("text", event.target.id);
+            // Saves the id of the drap element
+            // Text is the data type label
+            // Event.target.is is "box"
+        });
+
+        dropZone.addEventListener("dragover", function(event){
+            
+            // Runs repeatedly while the dragged item is over the drop zone
+            event.preventDefault();
+            // Prevent the browsers default blocking behavior
+            // This is required to allow dropping here
+        });
+
+        dropZone.addEventListener("dragenter", function(event){
+            // Runs when the dragged item first enters the drop zone
+            event.preventDefault();
+            // This helps keep the area as a valid drop target
+            dropZone.classList.add("hovered");
+            // Adds a CSS class so the drop zone changes color
+        });
+
+        dropZone.addEventListener("dragleave", function(event){
+            // Runs when the dragged item leaves the drop zone
+            dropZone.classList.remove("hover");
+            // Removes the highlight color
+        });
+
+        dropZone.addEventListener("drop", function(event){
+            // Runs when the dragged item is dropped into the drop zone
+            event.preventDefault();
+            // Stops the default behaviour during drop
+            const id = event.dataTransfer.getData("text");
+            // Gets back the saved id from dragstart
+            const draggedElement = document.getElementById(id);
+            console.log(draggedElement)
+            // Used that id to find the real dragged element
+            dropZone.textContent = "";
+            // Removes the words "drop here"
+            dropZone.classList.remove("hovered");
+            // Removes the hover background color
+            draggedElement.style.margin = "0";
+            // Removes the old auto margin to the box - fits nearly inside the zone
+            dropZone.appendChild(draggedElement);
+            //Moves the dragged box into the drop zone
+        });
+     </script>
+</body>
+</html>
